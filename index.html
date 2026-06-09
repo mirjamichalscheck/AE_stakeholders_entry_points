@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeholder groups and entry point types</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F7FAF7; padding: 16px; }
+  svg { display: block; width: 100%; max-width: 980px; margin: 0 auto; }
+  .stream { fill: none; opacity: 0.32; transition: opacity 0.2s; cursor: pointer; }
+  .stream:hover, .stream.active { opacity: 0.88; }
+  .stream.dim { opacity: 0.04; }
+  .sb { cursor: pointer; transition: opacity 0.2s; }
+  .sb rect { transition: opacity 0.2s, filter 0.2s; }
+  .sb text { transition: opacity 0.2s; }
+  .sb.dim rect { opacity: 0.15; }
+  .sb.dim text { opacity: 0.15; }
+  .sb.selected rect { filter: brightness(0.85); stroke-width: 2.5px; }
+  .sb.highlighted rect { filter: brightness(0.88); stroke-width: 2.2px; }
+  .cb { cursor: pointer; transition: opacity 0.2s; }
+  .cb rect { transition: opacity 0.2s, filter 0.2s; }
+  .cb text { transition: opacity 0.2s; }
+  .cb.dim rect { opacity: 0.15; }
+  .cb.dim text { opacity: 0.15; }
+  .cb.selected rect { filter: brightness(0.85); stroke-width: 2.5px; }
+  .cb.highlighted rect { filter: brightness(0.88); stroke-width: 2.2px; }
+  .s-label { font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; fill: #0A2A4A; }
+  .cl-label { font-size: 9.5px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+  .instructions { background: #EAF6EC; border-radius: 8px; padding: 10px 14px; margin: 0 auto 12px; max-width: 980px; font-size: 11px; color: #444; text-align: center; }
+</style>
+</head>
+<body>
+<div class="instructions">
+  Tap any stakeholder or cluster box to highlight connections · Tap background to reset<br>
+  Stream thickness = number of entry points (incl. compound stakeholder mentions) · Cluster box size = total entry points
+</div>
+<svg viewBox="0 0 980 1040" xmlns="http://www.w3.org/2000/svg">
+<text font-size="10" font-weight="600" x="97" y="16" text-anchor="middle" fill="#333">Stakeholders</text>
+<text font-size="10" font-weight="600" x="620" y="16" text-anchor="middle" fill="#333">Entry point types</text>
+<g class="sb" id="ss0" onclick="hlS('s0')"><rect x="10" y="28"  width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="50">Input providers</text></g>
+<g class="sb" id="ss1" onclick="hlS('s1')"><rect x="10" y="86"  width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="108">Farmers</text></g>
+<g class="sb" id="ss2" onclick="hlS('s2')"><rect x="10" y="144" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="166">Processors</text></g>
+<g class="sb" id="ss3" onclick="hlS('s3')"><rect x="10" y="202" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="224">Retailers / vendors</text></g>
+<g class="sb" id="ss4" onclick="hlS('s4')"><rect x="10" y="260" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="282">Consumers</text></g>
+<g class="sb" id="ss5" onclick="hlS('s5')"><rect x="10" y="318" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="340">Policy makers</text></g>
+<g class="sb" id="ss6" onclick="hlS('s6')"><rect x="10" y="376" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="398">NGO / multilateral</text></g>
+<g class="sb" id="ss7" onclick="hlS('s7')"><rect x="10" y="434" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="456">Extension agents</text></g>
+<g class="sb" id="ss8" onclick="hlS('s8')"><rect x="10" y="492" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="514">Teachers</text></g>
+<g class="sb" id="ss9" onclick="hlS('s9')"><rect x="10" y="550" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="572">Researchers</text></g>
+<g class="sb" id="ss10" onclick="hlS('s10')"><rect x="10" y="608" width="175" height="44" rx="6" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1.2"/><text class="s-label" x="97" y="630">Financial staff</text></g>
+<g class="cb" id="cKG" onclick="hlC('KG')"><rect x="486" y="28"  width="268" height="127" rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="91"  fill="#1A4D22">Knowledge generation · n=23</text></g>
+<g class="cb" id="cKS" onclick="hlC('KS')"><rect x="486" y="169" width="268" height="215" rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="276" fill="#1A4D22">Knowledge sharing · n=39</text></g>
+<g class="cb" id="cRN" onclick="hlC('RN')"><rect x="486" y="398" width="268" height="171" rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="483" fill="#1A4D22">Relationship building · n=31</text></g>
+<g class="cb" id="cAV" onclick="hlC('AV')"><rect x="486" y="583" width="268" height="105" rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="635" fill="#1A4D22">Advocacy &amp; visibility · n=19</text></g>
+<g class="cb" id="cPR" onclick="hlC('PR')"><rect x="486" y="702" width="268" height="88"  rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="746" fill="#1A4D22">Practice &amp; innovation · n=16</text></g>
+<g class="cb" id="cGV" onclick="hlC('GV')"><rect x="486" y="804" width="268" height="110" rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="859" fill="#1A4D22">Governance &amp; policy · n=20</text></g>
+<g class="cb" id="cRS" onclick="hlC('RS')"><rect x="486" y="928" width="268" height="70"  rx="6" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1.2"/><text class="cl-label" x="620" y="963" fill="#1A4D22">Resourcing · n=7</text></g>
+<!-- STREAMS -->
+<!-- s0: KG=1,KS=2,RN=1,PR=3 -->
+<path class="stream" id="str_s0_KG" data-s="s0" data-c="KG" stroke="#2D7A3A" stroke-width="2"  d="M185,44  C336,44  336,91  486,91"/>
+<path class="stream" id="str_s0_KS" data-s="s0" data-c="KS" stroke="#2D7A3A" stroke-width="4"  d="M185,48  C336,48  336,276 486,276"/>
+<path class="stream" id="str_s0_RN" data-s="s0" data-c="RN" stroke="#2D7A3A" stroke-width="2"  d="M185,52  C336,52  336,483 486,483"/>
+<path class="stream" id="str_s0_PR" data-s="s0" data-c="PR" stroke="#2D7A3A" stroke-width="6"  d="M185,56  C336,56  336,746 486,746"/>
+<!-- s1: KG=2,KS=4,RN=4,PR=2 -->
+<path class="stream" id="str_s1_KG" data-s="s1" data-c="KG" stroke="#2D7A3A" stroke-width="4"  d="M185,102 C336,102 336,91  486,91"/>
+<path class="stream" id="str_s1_KS" data-s="s1" data-c="KS" stroke="#2D7A3A" stroke-width="8"  d="M185,108 C336,108 336,276 486,276"/>
+<path class="stream" id="str_s1_RN" data-s="s1" data-c="RN" stroke="#2D7A3A" stroke-width="8"  d="M185,114 C336,114 336,483 486,483"/>
+<path class="stream" id="str_s1_PR" data-s="s1" data-c="PR" stroke="#2D7A3A" stroke-width="4"  d="M185,120 C336,120 336,746 486,746"/>
+<!-- s2: KG=2,RN=3,AV=3,PR=2 -->
+<path class="stream" id="str_s2_KG" data-s="s2" data-c="KG" stroke="#2D7A3A" stroke-width="4"  d="M185,160 C336,160 336,91  486,91"/>
+<path class="stream" id="str_s2_RN" data-s="s2" data-c="RN" stroke="#2D7A3A" stroke-width="6"  d="M185,165 C336,165 336,483 486,483"/>
+<path class="stream" id="str_s2_AV" data-s="s2" data-c="AV" stroke="#2D7A3A" stroke-width="6"  d="M185,170 C336,170 336,635 486,635"/>
+<path class="stream" id="str_s2_PR" data-s="s2" data-c="PR" stroke="#2D7A3A" stroke-width="4"  d="M185,174 C336,174 336,746 486,746"/>
+<!-- s3: KG=1,RN=2,AV=1,PR=2,GV=1 -->
+<path class="stream" id="str_s3_KG" data-s="s3" data-c="KG" stroke="#2D7A3A" stroke-width="2"  d="M185,218 C336,218 336,91  486,91"/>
+<path class="stream" id="str_s3_RN" data-s="s3" data-c="RN" stroke="#2D7A3A" stroke-width="4"  d="M185,222 C336,222 336,483 486,483"/>
+<path class="stream" id="str_s3_AV" data-s="s3" data-c="AV" stroke="#2D7A3A" stroke-width="2"  d="M185,226 C336,226 336,635 486,635"/>
+<path class="stream" id="str_s3_PR" data-s="s3" data-c="PR" stroke="#2D7A3A" stroke-width="4"  d="M185,230 C336,230 336,746 486,746"/>
+<path class="stream" id="str_s3_GV" data-s="s3" data-c="GV" stroke="#2D7A3A" stroke-width="2"  d="M185,234 C336,234 336,859 486,859"/>
+<!-- s4: KG=1,PR=3 -->
+<path class="stream" id="str_s4_KG" data-s="s4" data-c="KG" stroke="#2D7A3A" stroke-width="2"  d="M185,276 C336,276 336,91  486,91"/>
+<path class="stream" id="str_s4_PR" data-s="s4" data-c="PR" stroke="#2D7A3A" stroke-width="6"  d="M185,282 C336,282 336,746 486,746"/>
+<!-- s5: KG=2,RN=3,AV=1,GV=13,RS=3 -->
+<path class="stream" id="str_s5_KG" data-s="s5" data-c="KG" stroke="#2D7A3A" stroke-width="4"  d="M185,334 C336,334 336,91  486,91"/>
+<path class="stream" id="str_s5_RN" data-s="s5" data-c="RN" stroke="#2D7A3A" stroke-width="6"  d="M185,339 C336,339 336,483 486,483"/>
+<path class="stream" id="str_s5_AV" data-s="s5" data-c="AV" stroke="#2D7A3A" stroke-width="2"  d="M185,344 C336,344 336,635 486,635"/>
+<path class="stream" id="str_s5_GV" data-s="s5" data-c="GV" stroke="#2D7A3A" stroke-width="26" d="M185,350 C336,350 336,859 486,859"/>
+<path class="stream" id="str_s5_RS" data-s="s5" data-c="RS" stroke="#2D7A3A" stroke-width="6"  d="M185,358 C336,358 336,963 486,963"/>
+<!-- s6: KG=1,KS=11,RN=9,AV=5,PR=2,GV=3,RS=1 -->
+<path class="stream" id="str_s6_KG" data-s="s6" data-c="KG" stroke="#2D7A3A" stroke-width="2"  d="M185,390 C336,390 336,91  486,91"/>
+<path class="stream" id="str_s6_KS" data-s="s6" data-c="KS" stroke="#2D7A3A" stroke-width="22" d="M185,396 C336,396 336,276 486,276"/>
+<path class="stream" id="str_s6_RN" data-s="s6" data-c="RN" stroke="#2D7A3A" stroke-width="18" d="M185,406 C336,406 336,483 486,483"/>
+<path class="stream" id="str_s6_AV" data-s="s6" data-c="AV" stroke="#2D7A3A" stroke-width="10" d="M185,414 C336,414 336,635 486,635"/>
+<path class="stream" id="str_s6_PR" data-s="s6" data-c="PR" stroke="#2D7A3A" stroke-width="4"  d="M185,418 C336,418 336,746 486,746"/>
+<path class="stream" id="str_s6_GV" data-s="s6" data-c="GV" stroke="#2D7A3A" stroke-width="6"  d="M185,422 C336,422 336,859 486,859"/>
+<path class="stream" id="str_s6_RS" data-s="s6" data-c="RS" stroke="#2D7A3A" stroke-width="2"  d="M185,426 C336,426 336,963 486,963"/>
+<!-- s7: KG=2,KS=7,RN=1,AV=2 -->
+<path class="stream" id="str_s7_KG" data-s="s7" data-c="KG" stroke="#2D7A3A" stroke-width="4"  d="M185,448 C336,448 336,91  486,91"/>
+<path class="stream" id="str_s7_KS" data-s="s7" data-c="KS" stroke="#2D7A3A" stroke-width="14" d="M185,456 C336,456 336,276 486,276"/>
+<path class="stream" id="str_s7_RN" data-s="s7" data-c="RN" stroke="#2D7A3A" stroke-width="2"  d="M185,464 C336,464 336,483 486,483"/>
+<path class="stream" id="str_s7_AV" data-s="s7" data-c="AV" stroke="#2D7A3A" stroke-width="4"  d="M185,468 C336,468 336,635 486,635"/>
+<!-- s8: KG=2,KS=1,RN=3,AV=1,PR=2,GV=1 -->
+<path class="stream" id="str_s8_KG" data-s="s8" data-c="KG" stroke="#2D7A3A" stroke-width="4"  d="M185,506 C336,506 336,91  486,91"/>
+<path class="stream" id="str_s8_KS" data-s="s8" data-c="KS" stroke="#2D7A3A" stroke-width="2"  d="M185,511 C336,511 336,276 486,276"/>
+<path class="stream" id="str_s8_RN" data-s="s8" data-c="RN" stroke="#2D7A3A" stroke-width="6"  d="M185,516 C336,516 336,483 486,483"/>
+<path class="stream" id="str_s8_AV" data-s="s8" data-c="AV" stroke="#2D7A3A" stroke-width="2"  d="M185,521 C336,521 336,635 486,635"/>
+<path class="stream" id="str_s8_PR" data-s="s8" data-c="PR" stroke="#2D7A3A" stroke-width="4"  d="M185,525 C336,525 336,746 486,746"/>
+<path class="stream" id="str_s8_GV" data-s="s8" data-c="GV" stroke="#2D7A3A" stroke-width="2"  d="M185,529 C336,529 336,859 486,859"/>
+<!-- s9: KG=8,KS=14,RN=5,AV=5,GV=2,RS=1 -->
+<path class="stream" id="str_s9_KG" data-s="s9" data-c="KG" stroke="#2D7A3A" stroke-width="16" d="M185,562 C336,562 336,91  486,91"/>
+<path class="stream" id="str_s9_KS" data-s="s9" data-c="KS" stroke="#2D7A3A" stroke-width="28" d="M185,574 C336,574 336,276 486,276"/>
+<path class="stream" id="str_s9_RN" data-s="s9" data-c="RN" stroke="#2D7A3A" stroke-width="10" d="M185,584 C336,584 336,483 486,483"/>
+<path class="stream" id="str_s9_AV" data-s="s9" data-c="AV" stroke="#2D7A3A" stroke-width="10" d="M185,590 C336,590 336,635 486,635"/>
+<path class="stream" id="str_s9_GV" data-s="s9" data-c="GV" stroke="#2D7A3A" stroke-width="4"  d="M185,595 C336,595 336,859 486,859"/>
+<path class="stream" id="str_s9_RS" data-s="s9" data-c="RS" stroke="#2D7A3A" stroke-width="2"  d="M185,599 C336,599 336,963 486,963"/>
+<!-- s10: KG=1,AV=1,RS=2 -->
+<path class="stream" id="str_s10_KG" data-s="s10" data-c="KG" stroke="#2D7A3A" stroke-width="2" d="M185,622 C336,622 336,91  486,91"/>
+<path class="stream" id="str_s10_AV" data-s="s10" data-c="AV" stroke="#2D7A3A" stroke-width="2" d="M185,628 C336,628 336,635 486,635"/>
+<path class="stream" id="str_s10_RS" data-s="s10" data-c="RS" stroke="#2D7A3A" stroke-width="4" d="M185,634 C336,634 336,963 486,963"/>
+<!-- LEGEND -->
+<rect x="10" y="1006" width="700" height="28" rx="6" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="22" y="1014" width="12" height="12" rx="2" fill="#D6E8F5" stroke="#1A6EA8" stroke-width="1"/>
+<text font-size="8" x="40" y="1024" fill="#555">Stakeholder groups</text>
+<rect x="155" y="1014" width="12" height="12" rx="2" fill="#C0E6C8" stroke="#2D7A3A" stroke-width="1"/>
+<text font-size="8" x="173" y="1024" fill="#555">Entry point clusters · box size = total · stream thickness = count incl. compound mentions · equal weighting</text>
+</svg>
+<script>
+const sConn={s0:['KG','KS','RN','PR'],s1:['KG','KS','RN','PR'],s2:['KG','RN','AV','PR'],s3:['KG','RN','AV','PR','GV'],s4:['KG','PR'],s5:['KG','RN','AV','GV','RS'],s6:['KG','KS','RN','AV','PR','GV','RS'],s7:['KG','KS','RN','AV'],s8:['KG','KS','RN','AV','PR','GV'],s9:['KG','KS','RN','AV','GV','RS'],s10:['KG','AV','RS']};
+const cConn={KG:['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'],KS:['s0','s1','s6','s7','s8','s9'],RN:['s0','s1','s2','s3','s5','s6','s7','s8','s9'],AV:['s2','s3','s5','s6','s7','s8','s9','s10'],PR:['s0','s1','s2','s3','s4','s6','s8'],GV:['s3','s5','s6','s8','s9'],RS:['s5','s6','s9','s10']};
+function reset(){document.querySelectorAll('.stream').forEach(l=>l.classList.remove('active','dim'));document.querySelectorAll('.sb,.cb').forEach(b=>b.classList.remove('dim','highlighted','selected'));}
+function hlS(s){reset();const linked=sConn[s]||[];document.querySelectorAll('.stream').forEach(el=>{const m=el.getAttribute('data-s')===s;el.classList.toggle('active',m);el.classList.toggle('dim',!m);});document.querySelectorAll('.sb').forEach(el=>{el.classList.toggle('selected',el.id==='s'+s);el.classList.toggle('dim',el.id!=='s'+s);});document.querySelectorAll('.cb').forEach(el=>{const c=el.id.replace('c','');linked.includes(c)?el.classList.add('highlighted'):el.classList.add('dim');});}
+function hlC(c){reset();const linked=cConn[c]||[];document.querySelectorAll('.stream').forEach(el=>{const m=el.getAttribute('data-c')===c;el.classList.toggle('active',m);el.classList.toggle('dim',!m);});document.querySelectorAll('.cb').forEach(el=>{el.classList.toggle('selected',el.id==='c'+c);el.classList.toggle('dim',el.id!=='c'+c);});document.querySelectorAll('.sb').forEach(el=>{const sid=el.id.replace('s','');linked.includes(sid)?el.classList.add('highlighted'):el.classList.add('dim');});}
+document.querySelector('svg').addEventListener('click',e=>{if(!e.target.closest('.sb')&&!e.target.closest('.cb'))reset();});
+</script>
+</body>
+</html>
